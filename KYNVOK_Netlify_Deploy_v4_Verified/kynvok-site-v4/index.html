@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYNVOK — Editorial Everyday Carry | kynvok.in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #080808;
+      --ivory: #EFEAE1;
+      --olive: #4F5844;
+      --tan: #B88655;
+      --bg: #F6F3ED;
+      --surface: #FFFFFF;
+      --ink: #121212;
+      --muted: #5F5B54;
+      --line: #E0DAD0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .announcement {
+      background: var(--olive);
+      color: var(--ivory);
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 8, 8, 0.96);
+      backdrop-filter: blur(8px);
+      color: var(--ivory);
+      border-bottom: 1px solid rgba(239,234,225,0.14);
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand-link {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none; color: var(--ivory);
+    }
+    .brand-link img { height: 38px; width: auto; display: block; border: 1px solid rgba(239,234,225,0.2); }
+    .wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; letter-spacing: 0.28em; font-weight: 500;
+    }
+    nav.links { display: flex; gap: 24px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+    nav.links a { color: rgba(239,234,225,0.78); text-decoration: none; }
+    nav.links a:hover { color: var(--ivory); }
+    .bag-btn {
+      background: var(--ivory); color: var(--obsidian);
+      border: none; padding: 9px 18px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    }
+    .hero {
+      background: var(--obsidian);
+      color: var(--ivory);
+      padding: 68px 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 48px; align-items: center;
+    }
+    .eyebrow {
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--tan); margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5.2vw, 68px);
+      font-weight: 400; line-height: 1.04; margin-bottom: 18px;
+    }
+    .hero p {
+      color: rgba(239,234,225,0.78); max-width: 520px;
+      font-size: 15px; line-height: 1.65; margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--tan); color: var(--obsidian);
+      padding: 13px 26px; text-decoration: none; font-size: 12px;
+      font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .btn-outline {
+      border: 1px solid rgba(239,234,225,0.35); color: var(--ivory);
+      padding: 13px 26px; text-decoration: none; font-size: 12px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .hero-logo-frame {
+      border: 1px solid rgba(239,234,225,0.22);
+      padding: 18px;
+      background: #080808;
+      text-align: center;
+    }
+    .hero-logo-frame img { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+    main { max-width: 1240px; margin: 0 auto; padding: 48px 32px 84px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: transparent; border: 1px solid var(--line);
+      padding: 8px 15px; font-size: 12px; letter-spacing: 0.05em;
+      cursor: pointer; color: var(--ink); transition: all 0.18s ease;
+    }
+    .chip.active, .chip:hover { background: var(--obsidian); color: var(--ivory); border-color: var(--obsidian); }
+    .count { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 26px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex; flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,0.06); }
+    .media {
+      position: relative; aspect-ratio: 1 / 1; background: #FFFFFF;
+      border-bottom: 1px solid var(--line); overflow: hidden; cursor: pointer;
+    }
+    .media img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 10px; }
+    .angles {
+      position: absolute; bottom: 10px; left: 10px; display: flex; gap: 3px;
+      background: rgba(255,255,255,0.94); border: 1px solid var(--line); padding: 2px;
+    }
+    .angle {
+      border: none; background: transparent; padding: 4px 8px; font-size: 10px;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; color: var(--muted);
+    }
+    .angle.active { background: var(--obsidian); color: var(--ivory); }
+    .info { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .sku { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); font-weight: 600; }
+    .title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+    .sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); display: inline-block; }
+    .foot {
+      margin-top: auto; padding-top: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .price { font-size: 15px; font-weight: 600; }
+    .mrp { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+    .btn-add {
+      background: var(--obsidian); color: var(--ivory); border: none;
+      padding: 9px 14px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; font-weight: 500;
+    }
+    .btn-add:hover { background: var(--olive); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 80;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); max-width: 820px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line);
+      position: relative; overflow: hidden;
+    }
+    .modal-img { background: #fff; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid var(--line); }
+    .modal-img img { width: 100%; max-height: 360px; object-fit: contain; }
+    .modal-body { padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+    .close-x {
+      position: absolute; top: 14px; right: 16px; background: none; border: none;
+      font-size: 20px; cursor: pointer; color: var(--ink);
+    }
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100vh;
+      background: var(--surface); border-left: 1px solid var(--line); z-index: 90;
+      display: none; flex-direction: column; padding: 24px; box-shadow: -10px 0 32px rgba(0,0,0,0.18);
+    }
+    .drawer.open { display: flex; }
+    .bag-list { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 14px; }
+    .bag-item { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; font-size: 13px; }
+    .care-band {
+      margin-top: 64px; background: var(--obsidian); color: var(--ivory);
+      padding: 40px 32px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+    }
+    .care-band h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; margin-bottom: 8px; }
+    .care-band p { color: rgba(239,234,225,0.78); font-size: 14px; max-width: 680px; }
+    footer {
+      background: #050505; color: rgba(239,234,225,0.68);
+      text-align: center; padding: 24px; font-size: 12px; letter-spacing: 0.08em;
+    }
+    @media (max-width: 820px) {
+      .hero-grid, .modal, .care-band { grid-template-columns: 1fr; }
+      nav.links { display: none; }
+      .modal-img { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Made in India · Free Pan-India Shipping · 3-Month Manufacturing Warranty</div>
+  <header>
+    <a class="brand-link" href="#catalog">
+      <img src="assets/brand/kynvok-tag-logo.png" alt="KYNVOK" />
+      <span class="wordmark">KYNVOK</span>
+    </a>
+    <nav class="links">
+      <a href="#catalog">Collection</a>
+      <a href="#care">Care &amp; Warranty</a>
+    </nav>
+    <button class="bag-btn" id="openBagBtn">Bag (<span id="bagCount">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">21 SKUs · 8 Silhouettes · Direct from Mumbai</div>
+        <h1>Structured Carry.<br />Everyday Precision.</h1>
+        <p>Brushed faux-suede, matte leatherette, and heavyweight canvas engineered for daily Indian commutes—finished with gunmetal hardware and breathable padded backs.</p>
+        <div class="hero-actions">
+          <a class="btn-gold" href="#catalog">Shop the Collection</a>
+          <a class="btn-outline" href="#care">Care &amp; Warranty</a>
+        </div>
+      </div>
+      <div class="hero-logo-frame">
+        <img src="assets/brand/kynvok-tag-logo.png" alt="KYNVOK Official Tag Logo" />
+      </div>
+    </div>
+  </section>
+
+  <main id="catalog">
+    <div class="toolbar">
+      <div class="chips" id="catChips"></div>
+      <div class="count" id="skuCount"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <section class="care-band" id="care">
+      <div>
+        <h2>Storage, Care &amp; Warranty</h2>
+        <p>Wipe clean with a damp cloth; avoid machine washing or harsh solvents. Store in a cool, dry place away from direct sunlight. Manufactured &amp; packed by KYNVOK, Parksite, Vikhroli West, Mumbai, Maharashtra 400079 · HSN 42029200.</p>
+      </div>
+      <img src="assets/brand/kynvok-tag-logo.png" alt="KYNVOK" style="height:84px;width:auto;border:1px solid rgba(239,234,225,0.22);" />
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="qvModal">
+    <div class="modal">
+      <button class="close-x" onclick="closeQV()">✕</button>
+      <div class="modal-img">
+        <img id="qvImg" src="" alt="" />
+        <div style="display:flex;gap:8px;margin-top:16px;" id="qvAngles"></div>
+      </div>
+      <div class="modal-body">
+        <div class="sku" id="qvSku"></div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.15;" id="qvTitle"></h3>
+        <div class="sub" id="qvMeta"></div>
+        <div style="font-size:18px;font-weight:600;margin:6px 0;" id="qvPrice"></div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;" id="qvSpecs"></div>
+        <button class="btn-add" style="padding:14px;width:100%;margin-top:auto;" id="qvAddBtn">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="bagDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;">Your Bag</h3>
+      <button id="closeBagBtn" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div class="bag-list" id="bagList"></div>
+    <div style="border-top:1px solid var(--line);padding-top:16px;">
+      <div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:14px;">
+        <span>Subtotal</span>
+        <span>₹<span id="bagTotal">0</span></span>
+      </div>
+      <button class="btn-add" style="width:100%;padding:14px;" onclick="alert('Order inquiry noted for kynvok.in. Connect your payment gateway to accept live payments.')">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <footer>KYNVOK · kynvok.in · Parksite, Vikhroli West, Mumbai · HSN 42029200</footer>
+
+  <script>
+    const PRODUCTS = [
+  {
+    "sku": "KYN-DCP-BLK",
+    "group": "Group 01",
+    "name": "Black Matte PU Dual-Buckle Commuter Backpack",
+    "color": "Black",
+    "hex": "#080808",
+    "material": "Matte PU",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Commuter Backpacks",
+    "dims": "44 \u00d7 31 \u00d7 15 cm",
+    "weight": "750 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-FSR-TAN",
+    "group": "Group 02",
+    "name": "Warm Tan Brushed Faux-Suede Rucksack",
+    "color": "Khaki",
+    "hex": "#B88655",
+    "material": "Brushed Faux-Suede",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Suede Rucksacks",
+    "dims": "45 \u00d7 31 \u00d7 15 cm",
+    "weight": "720 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-FDP-OLV",
+    "group": "Group 03",
+    "name": "Earthy Olive Foldover Daypack",
+    "color": "Olive",
+    "hex": "#4F5844",
+    "material": "Synthetic",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Daypacks",
+    "dims": "42 \u00d7 29 \u00d7 14 cm",
+    "weight": "620 g",
+    "laptop": "Upto 14 Inch"
+  },
+  {
+    "sku": "KYN-SBR-BLK",
+    "group": "Group 04",
+    "name": "Black Suede & Leather Dual-Buckle Rucksack",
+    "color": "Black",
+    "hex": "#080808",
+    "material": "Suede & Leather",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Suede Rucksacks",
+    "dims": "45 \u00d7 31 \u00d7 16 cm",
+    "weight": "780 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-SBR-BRN",
+    "group": "Group 04",
+    "name": "Dark Brown Suede & Leather Dual-Buckle Rucksack",
+    "color": "Brown",
+    "hex": "#3B2F2F",
+    "material": "Suede & Leather",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Suede Rucksacks",
+    "dims": "45 \u00d7 31 \u00d7 16 cm",
+    "weight": "780 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-SBR-OLV",
+    "group": "Group 04",
+    "name": "Earthy Olive Suede & Leather Dual-Buckle Rucksack",
+    "color": "Olive",
+    "hex": "#4F5844",
+    "material": "Suede & Leather",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Suede Rucksacks",
+    "dims": "45 \u00d7 31 \u00d7 16 cm",
+    "weight": "780 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-SBR-TAN",
+    "group": "Group 04",
+    "name": "Khaki Suede & Leather Dual-Buckle Rucksack",
+    "color": "Khaki",
+    "hex": "#B88655",
+    "material": "Suede & Leather",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Suede Rucksacks",
+    "dims": "45 \u00d7 31 \u00d7 16 cm",
+    "weight": "780 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-MPB-OLV",
+    "group": "Group 05",
+    "name": "Olive Green Multi-Pocket Commuter Backpack",
+    "color": "Olive",
+    "hex": "#4F5844",
+    "material": "Synthetic",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Multi-Pocket Backpacks",
+    "dims": "44 \u00d7 30 \u00d7 16 cm",
+    "weight": "740 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-MPB-BLK",
+    "group": "Group 05",
+    "name": "Black Multi-Pocket Commuter Backpack",
+    "color": "Black",
+    "hex": "#080808",
+    "material": "Synthetic",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Multi-Pocket Backpacks",
+    "dims": "44 \u00d7 30 \u00d7 16 cm",
+    "weight": "740 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-MPB-BRN",
+    "group": "Group 05",
+    "name": "Dark Brown Multi-Pocket Commuter Backpack",
+    "color": "Brown",
+    "hex": "#3B2F2F",
+    "material": "Synthetic",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Multi-Pocket Backpacks",
+    "dims": "44 \u00d7 30 \u00d7 16 cm",
+    "weight": "740 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-MPB-TAN",
+    "group": "Group 05",
+    "name": "Khaki Multi-Pocket Commuter Backpack",
+    "color": "Khaki",
+    "hex": "#B88655",
+    "material": "Synthetic",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Multi-Pocket Backpacks",
+    "dims": "44 \u00d7 30 \u00d7 16 cm",
+    "weight": "740 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-CMD-OLV",
+    "group": "Group 06",
+    "name": "Earthy Olive Classic Canvas Daypack",
+    "color": "Olive",
+    "hex": "#4F5844",
+    "material": "Canvas",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Daypacks",
+    "dims": "42 \u00d7 29 \u00d7 14 cm",
+    "weight": "650 g",
+    "laptop": "Upto 14 Inch"
+  },
+  {
+    "sku": "KYN-CMD-BLK",
+    "group": "Group 06",
+    "name": "Black Classic Canvas Daypack",
+    "color": "Black",
+    "hex": "#080808",
+    "material": "Canvas",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Daypacks",
+    "dims": "42 \u00d7 29 \u00d7 14 cm",
+    "weight": "650 g",
+    "laptop": "Upto 14 Inch"
+  },
+  {
+    "sku": "KYN-CMD-BRN",
+    "group": "Group 06",
+    "name": "Warm Brown Classic Canvas Daypack",
+    "color": "Brown",
+    "hex": "#3B2F2F",
+    "material": "Canvas",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Daypacks",
+    "dims": "42 \u00d7 29 \u00d7 14 cm",
+    "weight": "650 g",
+    "laptop": "Upto 14 Inch"
+  },
+  {
+    "sku": "KYN-WBG-BLK",
+    "group": "Group 07",
+    "name": "Black Multi-Zip Waist Bag Crossbody Sling",
+    "color": "Black",
+    "hex": "#080808",
+    "material": "Canvas",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Waist Bags",
+    "dims": "28 \u00d7 15 \u00d7 9 cm",
+    "weight": "280 g",
+    "laptop": "Compact Sling"
+  },
+  {
+    "sku": "KYN-WBG-OLV",
+    "group": "Group 07",
+    "name": "Earthy Olive Multi-Zip Waist Bag Crossbody Sling",
+    "color": "Olive",
+    "hex": "#4F5844",
+    "material": "Canvas",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Waist Bags",
+    "dims": "28 \u00d7 15 \u00d7 9 cm",
+    "weight": "280 g",
+    "laptop": "Compact Sling"
+  },
+  {
+    "sku": "KYN-WBG-TAN",
+    "group": "Group 07",
+    "name": "Khaki Multi-Zip Waist Bag Crossbody Sling",
+    "color": "Khaki",
+    "hex": "#B88655",
+    "material": "Canvas",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Waist Bags",
+    "dims": "28 \u00d7 15 \u00d7 9 cm",
+    "weight": "280 g",
+    "laptop": "Compact Sling"
+  },
+  {
+    "sku": "KYN-CBF-WHT",
+    "group": "Group 08",
+    "name": "Black & White Colorblock Flap Backpack",
+    "color": "Multicolor",
+    "hex": "#EFEAE1",
+    "material": "Synthetic",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Colorblock Backpacks",
+    "dims": "44 \u00d7 31 \u00d7 15 cm",
+    "weight": "730 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-CBF-BLK",
+    "group": "Group 08",
+    "name": "All Black Flap Dual-Buckle Backpack",
+    "color": "Black",
+    "hex": "#080808",
+    "material": "Synthetic",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Colorblock Backpacks",
+    "dims": "44 \u00d7 31 \u00d7 15 cm",
+    "weight": "730 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-CBF-OLV",
+    "group": "Group 08",
+    "name": "Black & Olive Suede Flap Backpack",
+    "color": "Olive",
+    "hex": "#4F5844",
+    "material": "Suede",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Colorblock Backpacks",
+    "dims": "44 \u00d7 31 \u00d7 15 cm",
+    "weight": "750 g",
+    "laptop": "Upto 15 Inch"
+  },
+  {
+    "sku": "KYN-CBF-BRN",
+    "group": "Group 08",
+    "name": "Black & Brown Suede Flap Backpack",
+    "color": "Brown",
+    "hex": "#3B2F2F",
+    "material": "Suede",
+    "price": 1399,
+    "mrp": 2299,
+    "category": "Colorblock Backpacks",
+    "dims": "44 \u00d7 31 \u00d7 15 cm",
+    "weight": "750 g",
+    "laptop": "Upto 15 Inch"
+  }
+];
+    const CATS = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+    let activeCat = "All";
+    const cardAngles = {};
+    const bag = {};
+
+    function renderChips() {
+      document.getElementById("catChips").innerHTML = CATS.map(c =>
+        `<button class="chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+    function setCat(c) { activeCat = c; renderChips(); renderGrid(); }
+
+    function setCardAngle(sku, angle, ev) {
+      if (ev) ev.stopPropagation();
+      cardAngles[sku] = angle;
+      const img = document.getElementById("img-" + sku);
+      if (img) img.src = `assets/packshots/${sku.toLowerCase()}-${angle}.jpg`;
+      document.querySelectorAll(`[data-card-sku="${sku}"]`).forEach(b => {
+        b.classList.toggle("active", b.dataset.angle === angle);
+      });
+    }
+
+    function openQV(sku) {
+      const p = PRODUCTS.find(x => x.sku === sku);
+      if (!p) return;
+      const slug = p.sku.toLowerCase();
+      document.getElementById("qvImg").src = `assets/packshots/${slug}-front.jpg`;
+      document.getElementById("qvSku").textContent = `${p.group} · ${p.sku}`;
+      document.getElementById("qvTitle").textContent = p.name;
+      document.getElementById("qvMeta").innerHTML = `<span class="dot" style="background:${p.hex}"></span> ${p.color} · ${p.material}`;
+      document.getElementById("qvPrice").innerHTML = `₹${p.price.toLocaleString("en-IN")} <span class="mrp">₹${p.mrp.toLocaleString("en-IN")}</span>`;
+      document.getElementById("qvSpecs").innerHTML = `<strong>Dimensions:</strong> ${p.dims}<br><strong>Weight:</strong> ${p.weight}<br><strong>Fit:</strong> ${p.laptop}<br><strong>Warranty:</strong> 3 Months Manufacturing`;
+      document.getElementById("qvAngles").innerHTML = ["front","side","back"].map((a,i) =>
+        `<button class="chip ${i===0?'active':''}" onclick="switchQVAngle('${slug}','${a}',this)">${a.toUpperCase()}</button>`
+      ).join("");
+      document.getElementById("qvAddBtn").onclick = () => { addToBag(p.sku); closeQV(); };
+      document.getElementById("qvModal").classList.add("open");
+    }
+    function switchQVAngle(slug, a, btn) {
+      document.getElementById("qvImg").src = `assets/packshots/${slug}-${a}.jpg`;
+      document.querySelectorAll("#qvAngles .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function closeQV() { document.getElementById("qvModal").classList.remove("open"); }
+
+    function addToBag(sku) {
+      bag[sku] = (bag[sku] || 0) + 1;
+      renderBag();
+      document.getElementById("bagDrawer").classList.add("open");
+    }
+    function renderBag() {
+      const entries = Object.entries(bag);
+      document.getElementById("bagCount").textContent = entries.reduce((s, [,q]) => s+q, 0);
+      document.getElementById("bagTotal").textContent = entries.reduce((s, [sku,q]) => s + PRODUCTS.find(p => p.sku === sku).price * q, 0).toLocaleString("en-IN");
+      document.getElementById("bagList").innerHTML = entries.length
+        ? entries.map(([sku, q]) => {
+            const p = PRODUCTS.find(x => x.sku === sku);
+            return `<div class="bag-item"><div><strong>${p.name}</strong><div style="font-size:11px;color:var(--muted);">${sku} × ${q}</div></div><div>₹${(p.price*q).toLocaleString("en-IN")}</div></div>`;
+          }).join("")
+        : '<p style="color:var(--muted);font-size:13px;">Your bag is empty.</p>';
+    }
+
+    function renderGrid() {
+      const list = activeCat === "All" ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCat);
+      document.getElementById("skuCount").textContent = `${list.length} Pieces`;
+      document.getElementById("grid").innerHTML = list.map(p => {
+        const a = cardAngles[p.sku] || "front";
+        const slug = p.sku.toLowerCase();
+        return `
+          <article class="card">
+            <div class="media" onclick="openQV('${p.sku}')">
+              <img id="img-${p.sku}" src="assets/packshots/${slug}-${a}.jpg" alt="${p.name}" loading="lazy" />
+              <div class="angles">
+                ${["front","side","back"].map(v =>
+                  `<button class="angle ${v===a?'active':''}" data-card-sku="${p.sku}" data-angle="${v}" onclick="setCardAngle('${p.sku}','${v}',event)">${v[0].toUpperCase()+v.slice(1)}</button>`
+                ).join("")}
+              </div>
+            </div>
+            <div class="info">
+              <div class="sku">${p.group} · ${p.sku}</div>
+              <div class="title">${p.name}</div>
+              <div class="sub"><span class="dot" style="background:${p.hex}"></span>${p.color} · ${p.material}</div>
+              <div class="foot">
+                <div><span class="price">₹${p.price.toLocaleString("en-IN")}</span><span class="mrp">₹${p.mrp.toLocaleString("en-IN")}</span></div>
+                <button class="btn-add" onclick="addToBag('${p.sku}')">Add to Bag</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    document.getElementById("openBagBtn").onclick = () => document.getElementById("bagDrawer").classList.add("open");
+    document.getElementById("closeBagBtn").onclick = () => document.getElementById("bagDrawer").classList.remove("open");
+    document.getElementById("qvModal").onclick = (e) => { if (e.target.id === "qvModal") closeQV(); };
+
+    renderChips();
+    renderGrid();
+    renderBag();
+  </script>
+</body>
+</html>
